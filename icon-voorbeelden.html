@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peking Blaricum — Kies een Favicon / Tab-icoon</title>
+  <link id="liveFavicon" rel="icon" type="image/svg+xml" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #c8102e;
+      --red-dark: #9c0a23;
+      --pine: #163d2c;
+      --gold: #d4af37;
+      --paper: #fdf9f0;
+      --cream: #faf4e6;
+      --ink: #1a1a1a;
+      --muted: #666;
+      --line: #e5d9bf;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 40px 24px 72px;
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--pine);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(26px, 4vw, 38px);
+      color: var(--red-dark);
+      margin-bottom: 10px;
+    }
+    .lead {
+      max-width: 660px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 6px 22px rgba(22, 16, 12, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(22, 16, 12, 0.1);
+    }
+    .card.active {
+      border: 2px solid var(--red);
+      box-shadow: 0 12px 32px rgba(200, 16, 46, 0.14);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .preview-large {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+    }
+    .preview-large img {
+      width: 56px;
+      height: 56px;
+      display: block;
+    }
+    .card-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .tab-sim-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tab-sim-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 0;
+      border-radius: 8px;
+    }
+    .tab-bar.light {
+      background: #e9ecf1;
+      border: 1px solid #d5dae2;
+    }
+    .tab-bar.dark {
+      background: #1f2229;
+      border: 1px solid #323640;
+    }
+    .browser-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 8px 8px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .tab-bar.light .browser-tab {
+      background: #fff;
+      color: #1f2328;
+      box-shadow: 0 -1px 4px rgba(0,0,0,0.06);
+    }
+    .tab-bar.dark .browser-tab {
+      background: #323640;
+      color: #f3f4f6;
+    }
+    .browser-tab img {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .browser-tab span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-test {
+      margin-top: auto;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--red);
+      background: #fff;
+      color: var(--red-dark);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-test:hover,
+    .card.active .btn-test {
+      background: var(--red);
+      color: #fff;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 32px;
+      color: var(--pine);
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="eyebrow">Peking Blaricum · Tab-icoon Voorbeelden</div>
+      <h1>Kies een icoon (Favicon) voor uw browsertab</h1>
+      <p class="lead">
+        Hieronder ziet u 6 ontwerpen, zowel groot als op ware grootte (16&times;16 px) in een lichte en donkere browsertab.
+        Klik op <strong>Test in mijn browsertab</strong> om het icoon meteen linksboven in uw eigen browsertab te bekijken, en laat weten welk nummer uw voorkeur heeft.
+      </p>
+    </div>
+
+    <div class="grid" id="optionsGrid"></div>
+
+    <div style="text-align: center;">
+      <a href="/" class="back-link">&larr; Terug naar Peking Blaricum</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var OPTIONS = [
+        {
+          id: 1,
+          title: 'Optie 1 — Klassiek Zegel "京"',
+          desc: 'Peking-rood zegel met gouden rand en het karakter "京" (Peking) in warm goud. Tijdloos en zeer scherp op 16×16 px.',
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#b80d29" stroke="#e3be52" stroke-width="4"/><rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="#e3be52" stroke-opacity="0.45" stroke-width="1.5"/><text x="32" y="45" text-anchor="middle" font-family="serif" font-weight="900" font-size="36" fill="#f5d97e">京</text></svg>'
+        },
+        {
+          id: 2,
+          title: 'Optie 2 — Gouden "P" Monogram',
+          desc: 'Dieprood schild/vierkant met een statige gouden serif "P" en dubbel kader. Heel chique, past perfect bij het logo.',
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#9c0a23" stroke="#e3be52" stroke-width="4"/><text x="32" y="47" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="42" fill="#f7de8a">P</text></svg>'
+        },
+        {
+          id: 3,
+          title: 'Optie 3 — Rode Lampion',
+          desc: 'Warme dennengroene achtergrond met een klassieke rode en gouden Chinese lampion. Sfeervol voor kerst én het hele jaar.',
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#163d2c" stroke="#d4af37" stroke-width="3"/><line x1="32" y1="6" x2="32" y2="14" stroke="#f5d97e" stroke-width="3"/><rect x="24" y="13" width="16" height="5" rx="2" fill="#e3be52"/><ellipse cx="32" cy="33" rx="18" ry="16" fill="#d91636" stroke="#f5d97e" stroke-width="2.5"/><ellipse cx="32" cy="33" rx="8" ry="16" fill="none" stroke="#f5d97e" stroke-opacity="0.7" stroke-width="2"/><rect x="24" y="47" width="16" height="5" rx="2" fill="#e3be52"/><line x1="32" y1="52" x2="32" y2="59" stroke="#f5d97e" stroke-width="3"/></svg>'
+        },
+        {
+          id: 4,
+          title: 'Optie 4 — Kerst-monogram "P"',
+          desc: 'Dennengroen met gouden "P" en een klein rood hulstbesje in de hoek. Speciaal passend bij de kerstsfeer.',
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#163d2c" stroke="#e3be52" stroke-width="4"/><text x="30" y="47" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="40" fill="#f5d97e">P</text><path d="M40 15 C45 10 53 12 54 18 C48 21 43 19 40 15Z" fill="#2b7a52"/><circle cx="48" cy="18" r="4.5" fill="#e01b3c"/><circle cx="53" cy="23" r="3.8" fill="#c8102e"/></svg>'
+        },
+        {
+          id: 5,
+          title: 'Optie 5 — Gouden Pagode',
+          desc: 'Minimalistisch gouden pagode-dak op diep Peking-rood. Sterk, herkenbaar silhouet ook in hele kleine tabbladen.',
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#b80d29" stroke="#e3be52" stroke-width="3.5"/><path d="M32 10 L35 16 L29 16 Z" fill="#f7de8a"/><path d="M14 25 Q32 21 50 25 L43 17 Q32 15 21 17 Z" fill="#f7de8a"/><path d="M10 38 Q32 33 54 38 L46 29 Q32 27 18 29 Z" fill="#f7de8a"/><rect x="19" y="39" width="26" height="14" rx="2" fill="#f7de8a"/><rect x="28" y="42" width="8" height="11" fill="#9c0a23"/></svg>'
+        },
+        {
+          id: 6,
+          title: 'Optie 6 — Rijstkom & Eetstokjes',
+          desc: 'Dieprode cirkel met een gouden kommetje en twee eetstokjes. Direct herkenbaar als Chinees-Indisch afhaalrestaurant.',
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#a80b25" stroke="#e3be52" stroke-width="4"/><line x1="20" y1="14" x2="48" y2="28" stroke="#fff3c4" stroke-width="3.5" stroke-linecap="round"/><line x1="25" y1="10" x2="50" y2="24" stroke="#f5d97e" stroke-width="3.5" stroke-linecap="round"/><path d="M14 33 H50 C50 45 42 52 32 52 C22 52 14 45 14 33 Z" fill="#f7de8a"/><rect x="23" y="51" width="18" height="4" rx="1.5" fill="#e3be52"/></svg>'
+        }
+      ];
+
+      var grid = document.getElementById('optionsGrid');
+      var liveFavicon = document.getElementById('liveFavicon');
+
+      function toDataUri(svg) {
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+      }
+
+      function setActiveOption(id, uri) {
+        if (liveFavicon) liveFavicon.href = uri;
+        document.querySelectorAll('.card').forEach(function (card) {
+          var isMatch = Number(card.getAttribute('data-id')) === id;
+          card.classList.toggle('active', isMatch);
+          var btn = card.querySelector('.btn-test');
+          if (btn) {
+            btn.textContent = isMatch ? 'Actief in uw browsertab ✓' : 'Test in mijn browsertab';
+          }
+        });
+      }
+
+      OPTIONS.forEach(function (opt) {
+        var uri = toDataUri(opt.svg);
+        var card = document.createElement('div');
+        card.className = 'card';
+        card.setAttribute('data-id', String(opt.id));
+
+        card.innerHTML =
+          '<div class="card-top">' +
+            '<div class="preview-large"><img src="' + uri + '" alt="' + opt.title + '" /></div>' +
+            '<div>' +
+              '<div class="card-title">' + opt.title + '</div>' +
+              '<p class="card-desc">' + opt.desc + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="tab-sim-group">' +
+            '<span class="tab-sim-label">Voorbeeld in browsertab (16×16 px)</span>' +
+            '<div class="tab-bar light">' +
+              '<div class="browser-tab"><img src="' + uri + '" alt="" /><span>Peking Blaricum — Fijne Feestdagen</span></div>' +
+            '</div>' +
+            '<div class="tab-bar dark">' +
+              '<div class="browser-tab"><img src="' + uri + '" alt="" /><span>Peking Blaricum — Fijne Feestdagen</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="btn-test">Test in mijn browsertab</button>';
+
+        card.querySelector('.btn-test').addEventListener('click', function () {
+          setActiveOption(opt.id, uri);
+        });
+
+        grid.appendChild(card);
+      });
+
+      // Standaard Optie 1 alvast in de tab laden als voorbeeld
+      setActiveOption(1, toDataUri(OPTIONS[0].svg));
+    })();
+  </script>
+</body>
+</html>
