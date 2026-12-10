@@ -22,65 +22,74 @@ export function SnowfallCanvas({ enabled }: SnowfallCanvasProps) {
   useEffect(() => {
     if (!enabled) return;
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     let animationFrameId = 0;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth || document.documentElement.clientWidth || 1280;
+    let height = window.innerHeight || document.documentElement.clientHeight || 720;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const flakeCount = Math.min(72, Math.max(36, Math.floor(width / 22)));
+    const updateSize = () => {
+      if (!canvas) return;
+      width = window.innerWidth || document.documentElement.clientWidth || 1280;
+      height = window.innerHeight || document.documentElement.clientHeight || 720;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+    };
+
+    updateSize();
+
+    const flakeCount = Math.min(115, Math.max(48, Math.floor(width / 15)));
     const flakes: Snowflake[] = Array.from({ length: flakeCount }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      radius: Math.random() * 2.4 + 1.1,
-      speedY: Math.random() * 0.65 + 0.35,
-      speedX: (Math.random() - 0.5) * 0.25,
-      opacity: Math.random() * 0.45 + 0.25,
+      radius: Math.random() * 2.5 + 1.6,
+      speedY: Math.random() * 0.75 + 0.45,
+      speedX: (Math.random() - 0.5) * 0.3,
+      opacity: Math.random() * 0.4 + 0.48,
       swayOffset: Math.random() * Math.PI * 2,
       swaySpeed: Math.random() * 0.015 + 0.008,
-      isGold: i % 9 === 0,
+      isGold: i % 8 === 0,
     }));
 
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-
-    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('resize', updateSize, { passive: true });
 
     let tick = 0;
     const render = () => {
       tick += 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
       for (const flake of flakes) {
         flake.y += flake.speedY;
         flake.x +=
-          flake.speedX + Math.sin(tick * flake.swaySpeed + flake.swayOffset) * 0.28;
+          flake.speedX + Math.sin(tick * flake.swaySpeed + flake.swayOffset) * 0.32;
 
-        if (flake.y > height + 10) {
-          flake.y = -10;
+        if (flake.y > height + 12) {
+          flake.y = -12;
           flake.x = Math.random() * width;
         }
-        if (flake.x > width + 10) flake.x = -10;
-        if (flake.x < -10) flake.x = width + 10;
+        if (flake.x > width + 12) flake.x = -12;
+        if (flake.x < -12) flake.x = width + 12;
+
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius + 0.8, 0, Math.PI * 2);
+        ctx.fillStyle = flake.isGold
+          ? `rgba(180, 138, 35, ${flake.opacity * 0.32})`
+          : `rgba(130, 155, 180, ${flake.opacity * 0.28})`;
+        ctx.fill();
 
         ctx.beginPath();
         ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        if (flake.isGold) {
-          ctx.fillStyle = `rgba(232, 201, 106, ${flake.opacity * 0.75})`;
-        } else {
-          ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
-        }
+        ctx.fillStyle = flake.isGold
+          ? `rgba(235, 200, 95, ${flake.opacity * 0.85})`
+          : `rgba(255, 255, 255, ${flake.opacity})`;
         ctx.fill();
       }
 
@@ -90,7 +99,7 @@ export function SnowfallCanvas({ enabled }: SnowfallCanvasProps) {
     animationFrameId = window.requestAnimationFrame(render);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', updateSize);
       window.cancelAnimationFrame(animationFrameId);
     };
   }, [enabled]);

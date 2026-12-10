@@ -52,21 +52,5 @@ export function StarOrnament({ size = 18 }: { size?: number }) {
 }
 
 export function HeaderFairyLights() {
-  const bulbs = Array.from({ length: 24 }, (_, idx) => idx);
-  return (
-    <div className="header-lights" aria-hidden="true">
-      <div className="header-lights-wire" />
-      <div className="header-lights-row">
-        {bulbs.map((idx) => (
-          <span
-            key={idx}
-            className={`light-bulb ${
-              idx % 3 === 0 ? 'bulb-gold' : idx % 3 === 1 ? 'bulb-red' : 'bulb-warm'
-            }`}
-            style={{ animationDelay: `${(idx % 6) * 0.4}s` }}
-          />
-        ))}
-      </div>
-    </div>
-  );
+  return <div className="header-garland" aria-hidden="true" />;
 }
