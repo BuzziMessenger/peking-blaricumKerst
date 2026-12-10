@@ -1,0 +1,6 @@
+{
+  "name": "Peking Blaricum",
+  "description": "Website voor Chinees restaurant Peking in Blaricum.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

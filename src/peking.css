@@ -1,0 +1,31 @@
+
+        .menu-table-section { padding: 80px 0 40px; }
+        .menu-table-section h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px); text-align: center; color: var(--color-red); margin-bottom: 40px; letter-spacing: 0.04em; }
+        .menu-columns { column-count: 3; column-gap: 30px; max-width: 1100px; margin: 0 auto; }
+        .menu-cat-block { break-inside: avoid; margin-bottom: 28px; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--color-line); }
+        .menu-cat-block-title { background: #222; color: #fff; padding: 8px 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        .menu-cat-block table { width: 100%; border-collapse: collapse; }
+        .menu-cat-block td { padding: 5px 10px; font-size: 13px; border-bottom: 1px dotted #eee; color: var(--color-ink-soft); }
+        .menu-cat-block td.num { width: 30px; color: #999; }
+        .menu-cat-block td.price { text-align: right; font-weight: 600; color: var(--color-red); white-space: nowrap; width: 60px; }
+        .menu-cat-block tr:last-child td { border-bottom: 0; }
+        .menu-cat-block tr:hover td { background: rgba(200,16,46,0.03); }
+        .menu-note-box { max-width: 800px; margin: 40px auto 0; text-align: center; padding: 20px; background: var(--color-cream); border-radius: var(--radius); font-size: 14px; color: var(--color-ink-soft); }
+        .menu-note-box strong { color: var(--color-red); }
+        .menu-allergie { max-width: 600px; margin: 20px auto 0; text-align: center; padding: 14px 20px; border: 2px solid var(--color-line); border-radius: var(--radius); font-size: 14px; font-weight: 600; color: var(--color-ink-soft); }
+        .afhaalmenus-hero { text-align: center; padding: 80px 0 60px; }
+        .afhaalmenus-hero h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 42px); color: var(--color-red); margin-bottom: 30px; }
+        .afhaalmenu-centered { max-width: 500px; margin: 0 auto 40px; text-align: center; padding: 30px; background: linear-gradient(135deg, #fff 0%, var(--color-cream) 100%); border-radius: var(--radius-lg); border: 1px solid var(--color-line); box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+        .afhaalmenu-centered::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--color-red), var(--color-gold)); }
+        .afhaalmenu-centered h3 { font-family: var(--font-display); font-size: 28px; color: var(--color-ink); margin-bottom: 4px; }
+        .afhaalmenu-centered .sub { color: var(--color-muted); font-size: 14px; margin-bottom: 16px; }
+        .afhaalmenu-centered ul { list-style: none; padding: 0; margin: 0 0 16px; }
+        .afhaalmenu-centered ul li { padding: 6px 0; font-size: 15px; color: var(--color-ink-soft); }
+        .afhaalmenu-centered ul li strong { color: var(--color-ink); }
+        .afhaalmenu-centered .note { font-size: 13px; color: var(--color-muted); font-style: italic; margin-bottom: 12px; }
+        .afhaalmenu-centered .price { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--color-red); }
+        .afhaalmenu-divider { width: 120px; height: 2px; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); margin: 10px auto 40px; }
+        .afhaalmenu-toeslag-center { text-align: center; font-size: 13px; color: var(--color-muted); padding: 0 20px 60px; }
+        @media (max-width: 968px) { .menu-columns { column-count: 2; } }
+        @media (max-width: 640px) { .menu-columns { column-count: 1; max-width: 480px; } .menu-cat-block td { font-size: 12px; padding: 4px 8px; } .afhaalmenus-hero { padding: 60px 0 40px; } .afhaalmenu-centered { margin: 0 20px 30px; } }
+    
